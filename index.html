@@ -26,15 +26,15 @@ h1,h2,h3,.tag,.btn,.selo b,.slot b,.total b,.fita span,#top b,.dc b,.cart b,.bar
 #ent{position:fixed;inset:0;z-index:100;background:#050303;overflow:hidden;display:grid;place-items:center;transition:opacity .7s,visibility .7s}
 #ent.fim{opacity:0;visibility:hidden;pointer-events:none}
 .e-heat{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(255,110,20,.55),transparent 62%),radial-gradient(ellipse at 50% 38%,rgba(200,20,26,.38),transparent 62%);opacity:0;animation:fadein 1s .1s forwards}
-.e-chapa{position:absolute;left:0;right:0;bottom:0;height:36vh;min-height:250px;background:linear-gradient(#1a1412,#0a0706);border-top:3px solid #3a2a22;box-shadow:0 -10px 60px rgba(255,100,20,.5);opacity:0;animation:fadein .8s forwards}
+.e-chapa{position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(#1a1412,#0a0706);border-top:3px solid #3a2a22;box-shadow:0 -10px 60px rgba(255,100,20,.5);opacity:0;animation:fadein .8s forwards}
 .e-chapa::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.04) 38px 40px)}
-.e-sp{position:absolute;left:0;right:0;bottom:36vh;height:40vh;pointer-events:none}
+.e-sp{position:absolute;left:0;right:0;bottom:21vh;height:40vh;pointer-events:none}
 .e-sp i{position:absolute;bottom:0;width:4px;height:4px;border-radius:50%;background:#ffa63a;box-shadow:0 0 8px 2px rgba(255,140,30,.8);opacity:0;animation:fagulha 1.6s ease-out infinite}
 @keyframes fagulha{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),-34vh);opacity:0}}
 .e-logo{position:absolute;left:50%;top:44%;width:min(54vw,230px);aspect-ratio:1;margin:calc(min(54vw,230px)/-2) 0 0 calc(min(54vw,230px)/-2);opacity:0;transform:translateY(60px) scale(.5);filter:blur(10px) drop-shadow(0 0 30px rgba(255,120,30,.9));animation:logoUp 1.2s .4s cubic-bezier(.2,.9,.2,1) forwards,logoTop .8s 2.5s cubic-bezier(.6,0,.2,1) forwards}
 @keyframes logoUp{to{opacity:1;transform:none;filter:blur(0) drop-shadow(0 0 40px rgba(255,120,30,.9))}}
 @keyframes logoTop{to{opacity:1;transform:translateY(-27vh) scale(.42);filter:none}}
-.e-nome{position:absolute;left:0;right:0;top:26%;text-align:center;display:flex;flex-direction:column;align-items:center;line-height:.82}
+.e-nome{position:absolute;left:0;right:0;top:34%;text-align:center;display:flex;flex-direction:column;align-items:center;line-height:.82}
 .e-nome b{padding:.04em .22em .04em .12em;overflow:visible;font-weight:700;font-size:clamp(84px,26vw,150px);font-style:italic;color:#fff;letter-spacing:-.02em;text-shadow:4px 5px 0 var(--r),-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000;opacity:0}
 .e-over{transform:translateX(-120vw) rotate(-8deg);animation:slamL .55s 3.05s cubic-bezier(.2,1.4,.4,1) forwards}
 .e-all{transform:translateX(120vw) rotate(6deg);animation:slamR .55s 3.3s cubic-bezier(.2,1.4,.4,1) forwards;margin-top:-.02em}
@@ -44,14 +44,10 @@ h1,h2,h3,.tag,.btn,.selo b,.slot b,.total b,.fita span,#top b,.dc b,.cart b,.bar
 @keyframes pop{to{transform:scale(1) rotate(-3deg)}}
 #ent.tremer .e-nome{animation:treme .25s}
 @keyframes treme{25%{transform:translate(5px,-4px)}50%{transform:translate(-5px,3px)}75%{transform:translate(3px,2px)}}
-.e-info{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 42px);display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 16px}
+.e-info{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12vh);display:flex;justify-content:center;padding:0 16px}
 .e-info>*{opacity:0;transform:translateY(22px)}
 .e-aberto{display:flex;align-items:center;gap:10px;background:#000;border:1px solid #3a2a22;color:#fff;font-weight:700;letter-spacing:.12em;padding:8px 18px;border-radius:4px;font-size:16px;white-space:nowrap;animation:upc .5s 4.1s forwards}
-.e-tag{text-align:center;font-size:clamp(20px,5.5vw,26px);font-weight:500;letter-spacing:.02em;animation:upc .5s 4.5s forwards}
-.e-l{font-size:14px;letter-spacing:.03em;color:#e9dccf;text-align:center}
-.e-l1{animation:upc .5s 5s forwards}.e-l2{animation:upc .5s 5.4s forwards}
-.e-go{margin-top:6px;background:var(--r);color:#fff;border:3px solid #000;border-radius:8px;padding:11px 26px;font:700 19px Oswald;letter-spacing:.06em;text-transform:uppercase;box-shadow:4px 4px 0 #000;animation:upc .5s 5.9s forwards}
-.e-go:active{transform:translate(2px,2px)!important;box-shadow:2px 2px 0 #000}
+.e-tag{text-align:center;font-size:clamp(22px,6vw,30px);font-weight:500;letter-spacing:.02em;animation:upc .6s 4.2s forwards}
 @keyframes upc{to{opacity:1;transform:none}}
 @keyframes fadein{to{opacity:1}}
 .e-pular{position:absolute;right:16px;top:16px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;padding:8px 12px;z-index:3;border:1px solid rgba(255,255,255,.3);border-radius:20px}
@@ -490,13 +486,7 @@ body.arr{user-select:none;-webkit-user-select:none;cursor:grabbing}
     <b class="e-all">ALL</b>
     <i class="e-bg">BURGER</i>
   </div>
-  <div class="e-info">
-    <div class="e-aberto"><span class="dot"></span>ABERTO ATÉ 2H · TODO DIA</div>
-    <div class="e-tag">Absurdamente delicioso.</div>
-    <div class="e-l e-l1">Av. Osório de Paiva, 5761 · Fortaleza</div>
-    <div class="e-l e-l2">Retirada ou entrega · (85) 98428-0097</div>
-    <button id="e-go" class="e-go">Montar o meu burger</button>
-  </div>
+  <div class="e-info"><div class="e-tag">Absurdamente delicioso.</div></div>
   <button id="e-pular" class="e-pular">pular</button>
   <div class="e-concei">conceito, não é o site oficial</div>
 </div>
@@ -912,9 +902,8 @@ function fimEnt() { ent.classList.add('fim'); }
   if (/pular/.test(location.hash)) { ent.style.display = 'none'; return; }
   setTimeout(function () { ent.classList.add('tremer'); }, 3100);
   setTimeout(function () { ent.classList.add('tremer'); }, 3350);
-  setTimeout(fimEnt, 11000);
+  setTimeout(fimEnt, 6600);
   $('#e-pular').onclick = fimEnt;
-  $('#e-go').onclick = function () { fimEnt(); irCombo(); };
 })();
 
 /* ---------- horário ---------- */
