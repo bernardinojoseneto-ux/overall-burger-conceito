@@ -47,9 +47,9 @@ h1,h2,h3,.tag,.btn,.selo b,.slot b,.total b,.fita span,#top b,.dc b,.cart b,.bar
 #ent.tremer .e-nome{animation:treme .25s}
 @keyframes treme{25%{transform:translate(5px,-4px)}50%{transform:translate(-5px,3px)}75%{transform:translate(3px,2px)}}
 .e-aberto{position:absolute;left:50%;bottom:20vh;transform:translate(-50%,40px);opacity:0;display:flex;align-items:center;gap:10px;background:#000;color:#fff;font-weight:700;letter-spacing:.12em;padding:9px 20px;border-radius:4px;font-size:17px;white-space:nowrap;animation:up 0.5s 4.1s forwards}
-.e-tag{position:absolute;left:0;right:0;bottom:11vh;text-align:center;font-size:clamp(20px,5.5vw,28px);font-weight:500;letter-spacing:.02em;opacity:0;animation:up .6s 4.6s forwards}
+.e-tag{position:absolute;left:0;right:0;bottom:11vh;text-align:center;font-size:clamp(20px,5.5vw,28px);font-weight:500;letter-spacing:.02em;opacity:0;animation:upc .6s 4.6s forwards;transform:translateY(30px)}
 @keyframes up{to{opacity:1;transform:translate(-50%,0)}}
-.e-tag{transform:none}
+@keyframes upc{to{opacity:1;transform:none}}
 @keyframes fadein{to{opacity:1}}
 .e-pular{position:absolute;right:16px;top:16px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;opacity:.55;padding:8px 12px;z-index:3;border:1px solid rgba(255,255,255,.3);border-radius:20px}
 .e-concei{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12px);text-align:center;font-size:12px;opacity:.5;letter-spacing:.04em}
@@ -408,6 +408,48 @@ body.arr{user-select:none;-webkit-user-select:none;cursor:grabbing}
 .ad .mn::after{content:'';position:absolute;inset:-8px}
 .ad.on .mn{display:block}
 
+/* ---------- CELULAR: burger fixo enquanto escolhe ---------- */
+#outro2,#jano2{display:none}
+@media (max-width:899px){
+ .builder{display:block}
+ .opts{margin-top:18px}
+ #outro2{display:block}#jano2{display:block}
+ #outro2{margin-top:18px}
+ #jano2[style*="display: none"]{display:none}
+ .tray{position:sticky;top:57px;z-index:25;padding:8px 10px 10px;display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);column-gap:10px;box-shadow:0 5px 0 var(--r),0 16px 22px rgba(0,0,0,.65)}
+ .tray #outro,.tray #jano,.tray .lado{display:none!important}
+ .tray .mesa{grid-column:1;grid-row:1/4;margin:0;padding:0 0 6px;min-height:0;height:auto;align-self:center}
+ .tray .vbar{grid-column:2;grid-row:1;margin:0;flex-direction:column;align-items:stretch;gap:6px}
+ .tray .vt{justify-content:stretch}.tray .vt button{flex:1;padding:6px 8px;font-size:13px}
+ .tray .pao{padding:6px 8px;font-size:13px;text-align:center}
+ .tray .total{grid-column:2;grid-row:2;flex-direction:column;align-items:stretch;gap:6px;border-top:0;padding-top:6px}
+ .tray .total small{font-size:10px;letter-spacing:.1em}
+ .tray .total b{font-size:30px}
+ .tray .total em{display:none}
+ .tray .total .btn{padding:10px 8px;font-size:16px;text-align:center}
+ .builder.v-top .mesa{min-height:0;padding:0}
+ .builder.solo .ptop{--w:100%;max-width:none}
+ .builder.v-side .mesa{height:178px;padding:0 0 22px}
+ .builder.solo.v-side .pilha{--w:100%;max-width:none}
+ .builder.v-side .prato{height:40px;bottom:6px}
+ .builder.v-side .dica{display:none}
+ .tray .dica{display:none}
+ .builder.combo .tray{grid-template-columns:1fr}
+ .builder.combo .tray>*{grid-column:1}
+ .builder.combo .tray-top{grid-row:auto;gap:6px}
+ .builder.combo .slot{padding:5px 9px}.builder.combo .slot b{font-size:15px}
+ .builder.combo .tray .mesa{grid-row:auto;align-self:stretch}
+ .builder.combo .ptop{--w:46%;max-width:132px}
+ .builder.combo.v-side .pilha{--w:40%;max-width:120px}
+ .builder.combo.v-side .mesa{height:150px;padding-bottom:16px}
+ .builder.combo.v-side .prato{height:28px}
+ .builder.combo .tray .vbar{flex-direction:row;align-items:center;margin-top:4px}
+ .builder.combo .tray .vt{justify-content:flex-start}.builder.combo .tray .vt button{flex:none}
+ .builder.combo .tray .total{grid-row:auto;flex-direction:row;align-items:center;padding-top:6px;border-top:2px dashed #4a3d3d}
+ .builder.combo .tray .total b{font-size:26px}
+ .builder.combo .tray .total .btn{padding:9px 14px}
+}
+
 </style>
 </head>
 <body>
@@ -501,6 +543,8 @@ body.arr{user-select:none;-webkit-user-select:none;cursor:grabbing}
         <div id="cbbox"><h3><span>3. Transforme em combo</span><small>batata 90g + bebida</small></h3><div id="cbl" class="cbl"></div></div>
         <h3><span>4. Quer mais alguma coisa?</span><small>batata e bebida avulsas</small></h3>
         <div id="acomp" class="acomp"></div>
+        <button id="outro2" class="btn line wide">+ Adicionar e montar outro burger</button>
+        <p class="jano" id="jano2" style="display:none"></p>
       </div>
     </div>
   </section>
@@ -891,6 +935,7 @@ function cartUI() {
     var nm = S.list.map(function (en) { return en.mode === 'solo' ? BY[en.a[0]].n : 'Combo ' + BY[en.a[0]].n + ' + ' + BY[en.a[1]].n; });
     jn.textContent = nm.length ? 'Já no pedido: ' + nm.join(' | ') : '';
     jn.style.display = nm.length ? '' : 'none';
+    var j2 = $('#jano2'); if (j2) { j2.textContent = jn.textContent; j2.style.display = jn.style.display; }
   }
 }
 function layersOf(i) {
@@ -1374,10 +1419,11 @@ if (/ficha/.test(hs)) { S.q = { coca: 1, bt: 1, caipirinha: 2 }; S.a = ['nord', 
 cartUI();
 /* barra do celular: só quando há pedido e fora do jogo */
 var bar = $('#bar');
+$('#outro2').onclick = function () { $('#outro').click(); };
 var vis = function () {
   var c = $('#combo').getBoundingClientRect(), f = $('#onde').getBoundingClientRect(), g = $('#chapa').getBoundingClientRect();
   var noJogo = g.top < innerHeight * .5 && g.bottom > innerHeight * .5;
-  bar.classList.toggle('off', !((S.burger || S.list.length || itemsCount() > 0) && c.top < innerHeight * .5 && f.top > innerHeight * .4 && !noJogo));
+  bar.classList.toggle('off', !((S.burger || S.list.length || itemsCount() > 0) && c.top < innerHeight * .5 && c.bottom < innerHeight * .65 && f.top > innerHeight * .4 && !noJogo));
 };
 addEventListener('scroll', vis, { passive: true }); setInterval(vis, 400);
 })();
