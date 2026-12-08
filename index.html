@@ -450,6 +450,28 @@ body.arr{user-select:none;-webkit-user-select:none;cursor:grabbing}
  .builder.combo .tray .total .btn{padding:9px 14px}
 }
 
+/* quiz dentro do montador */
+.qm{margin:0 0 18px}
+.qm-b{width:100%;text-align:left;background:var(--y);color:#000;border:3px solid #000;border-radius:10px;padding:12px 16px;box-shadow:4px 4px 0 #000;transition:.15s}
+.qm-b:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #000}
+.qm-b b{display:block;font:700 22px/1.05 Oswald;text-transform:uppercase;font-style:italic}
+.qm-b small{display:block;font-size:13px;opacity:.75;margin-top:2px}
+.qm-c{background:#fff;color:#111;border:3px solid #000;border-radius:10px;box-shadow:4px 4px 0 var(--r);padding:14px}
+.qm-t{font:700 22px/1.05 Oswald;text-transform:uppercase;font-style:italic;margin-bottom:10px}
+.qm-o{display:grid;gap:8px}
+.qm-o button{text-align:left;padding:10px 12px;border:2px solid #111;border-radius:8px;font:500 17px Oswald;background:#faf4ec}
+.qm-o button small{display:block;font:400 12px system-ui;opacity:.65}
+.qm-o button:active{background:#111;color:#fff}
+.qm-r>small{font:500 13px Oswald;letter-spacing:.16em;text-transform:uppercase;color:var(--r)}
+.qm-l{display:flex;gap:12px;align-items:center;margin:6px 0 8px}
+.qm-l img{width:88px;height:88px;object-fit:cover;border-radius:8px;border:2px solid #000;flex:none}
+.qm-l h4{font:700 24px/1 Oswald;text-transform:uppercase}
+.qm-l p{font-size:13px;line-height:1.3;margin-top:3px}
+.qm-p{font-size:13px;margin-bottom:8px}
+.qm-bt{display:flex;gap:8px;flex-wrap:wrap}
+.qm-bt .btn{padding:9px 14px;font-size:15px}
+.qm-bt .btn.line{color:#111}
+
 </style>
 </head>
 <body>
@@ -533,6 +555,7 @@ body.arr{user-select:none;-webkit-user-select:none;cursor:grabbing}
         <p class="jano" id="jano" style="display:none"></p>
       </div>
       <div class="opts">
+        <div class="qm" id="qm"></div>
         <h3><span id="oq">1. Escolha o lanche</span><small>deslize pro lado</small></h3>
         <div id="bsel" class="bsel"></div>
         <div class="bdesc" id="bdesc"></div>
@@ -1246,6 +1269,28 @@ function drawQuiz() {
   $('#q-re').onclick = function () { qa = []; qs = 0; drawQuiz(); };
 }
 drawQuiz();
+
+/* ---------- quiz mini, dentro do montador ---------- */
+var qm = { open: false, qs: 0, qa: [] };
+function drawQm() {
+  var el = $('#qm');
+  if (!qm.open) { el.innerHTML = '<button class="qm-b" id="qm-go"><b>Qual é o seu Over de hoje?</b><small>Responde 3 perguntas e eu dou a dica</small></button>'; $('#qm-go').onclick = function () { qm = { open: true, qs: 0, qa: [] }; drawQm(); }; return; }
+  if (qm.qs < 3) {
+    var q = Q[qm.qs];
+    el.innerHTML = '<div class="qm-c"><div class="q-n">' + [0, 1, 2].map(function (i) { return '<i class="' + (i <= qm.qs ? 'on' : '') + '"></i>'; }).join('') + '</div><div class="qm-t">' + q.t + '</div><div class="qm-o">' +
+      q.o.map(function (o) { return '<button data-k="' + o[0] + '">' + o[1] + '<small>' + o[2] + '</small></button>'; }).join('') + '</div></div>';
+    $$('.qm-o button', el).forEach(function (b) { b.onclick = function () { qm.qa[qm.qs] = b.dataset.k; qm.qs++; drawQm(); }; });
+    return;
+  }
+  var m = BY[MAP[qm.qa[1]][qm.qa[0]]], par = qm.qa[2] !== 'so' ? BY[m.par] : null;
+  el.innerHTML = '<div class="qm-c qm-r"><small>a dica de hoje</small><div class="qm-l"><img src="' + m.img + '" alt=""><div><h4>' + m.n + '</h4><p>' + m.d + '</p></div></div>' +
+    (par ? '<p class="qm-p">' + (qm.qa[2] === 'crush' ? 'Pro seu crush: ' : 'Pra galera: ') + '<b>' + par.n + '</b>. Os dois fecham o combo casal.</p>' : '') +
+    '<div class="qm-bt"><button class="btn solid" id="qm-ok">Usar esse</button>' + (par ? '<button class="btn solid" id="qm-cb">Combo com os dois</button>' : '') + '<button class="btn line" id="qm-re">Refazer</button></div></div>';
+  $('#qm-ok').onclick = function () { pick(S.cur || 0, m.id); toast(m.n + ' escolhido'); qm.open = false; drawQm(); };
+  if (par) $('#qm-cb').onclick = function () { S.a = [m.id, par.id]; S.e = [[], []]; S.cur = 0; touch(); setMode('combo'); toast(m.n + ' e ' + par.n + ' no combo'); qm.open = false; drawQm(); };
+  $('#qm-re').onclick = function () { qm = { open: true, qs: 0, qa: [] }; drawQm(); };
+}
+drawQm();
 
 /* ---------- chapa (rápido: quem não presta atenção, queima) ---------- */
 var CIRC = 276.46, ZI = .6, ZF = .76, G = { run: false, t0: 0, p: [], done: 0, ok: 0 };
